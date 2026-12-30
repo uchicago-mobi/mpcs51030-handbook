@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">The five areas of the Xcode window</title>
+<rect width="1200" height="640" rx="14" fill="#DCE1EC"/>
+<g fill="#121B2F"><rect x="12" y="12" width="1176" height="76" rx="8"/><rect x="12" y="98" width="230" height="530" rx="8"/><rect x="252" y="98" width="430" height="390" rx="8"/><rect x="692" y="98" width="280" height="390" rx="8"/><rect x="982" y="98" width="206" height="530" rx="8"/><rect x="252" y="498" width="720" height="130" rx="8"/></g>
+<g fill="#FFB81C" font-weight="700" font-size="26"><text x="32" y="59">Toolbar</text><text x="32" y="140">Navigator</text><text x="272" y="140">Editor</text><text x="712" y="140">Canvas</text><text x="1002" y="140">Inspectors</text><text x="272" y="540">Debug area</text></g>
+<g fill="#FFFFFF" font-size="20"><text x="170" y="58">Run, Stop, and the device to run on</text>
+<text x="32" y="176">Files, search,</text><text x="32" y="202">errors, tests</text>
+<text x="272" y="176">Your code, or the settings</text><text x="272" y="202">of whatever you selected</text>
+<text x="712" y="176">Live preview of</text><text x="712" y="202">the view beside it</text>
+<text x="1002" y="176">Details of the</text><text x="1002" y="202">selected file</text>
+<text x="272" y="576">What your app prints, and its values</text><text x="272" y="602">when it stops at a breakpoint</text></g>
+</svg>

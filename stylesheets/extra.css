@@ -1,0 +1,118 @@
+/* Course palette, matching .marp/themes/mpcs51030.css so the site and the
+   lecture decks read as one course. Referenced by extra_css in mkdocs.yml;
+   mkdocs.yml sets primary/accent to "custom", which means these variables.
+   Adapted from MPCS 56430's extra.css. */
+
+:root {
+  --mpcs-navy:       #121B2F;
+  --mpcs-navy-mid:   #1B2647;
+  --mpcs-navy-light: #2A3A6B;
+  --mpcs-gold:         #FFB81C;
+  --mpcs-stone:        #DCE1EC;
+}
+
+/* Light scheme */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--mpcs-navy);
+  --md-primary-fg-color--light: var(--mpcs-navy-light);
+  --md-primary-fg-color--dark:  #0B1124;
+  --md-primary-bg-color:        #ffffff;
+  --md-accent-fg-color:         #9A6A0D;  /* darkened gold: gold on white fails contrast */
+  --md-typeset-a-color:         #2F4AA0;
+}
+
+/* Dark scheme */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:  var(--mpcs-navy);
+  --md-accent-fg-color:   var(--mpcs-gold);
+  --md-typeset-a-color:   var(--mpcs-gold);
+}
+
+.md-nav__link--active { color: var(--md-typeset-a-color); font-weight: 600; }
+.md-tabs__link--active,
+.md-header__title { color: #ffffff; }
+
+/* Grey tint for quotes with a gold rule, matching the decks' callouts */
+[data-md-color-scheme="default"] .md-typeset blockquote {
+  border-left-color: var(--mpcs-gold);
+  background: rgba(220, 225, 236, 0.25);
+}
+
+/* ---- "Study with Claude" admonition -------------------------------------
+   Custom admonition type used once per chapter, before the exercises. The
+   icon is the Claude mark from Material's bundled simple-icons set, inlined
+   as a mask so it picks up the accent colour. */
+
+:root {
+  --md-admonition-icon--claude: url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m4.714%2015.956%204.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06%201.518.104%202.277.157%201.651.098%202.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2%206.223l-.158-1.008.656-.722.88.06.224.061.893.686%201.906%201.476%202.49%201.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a3%203%200%200%201-.103-.729L6.287.133%206.7%200l.995.134.42.364.619%201.415L9.735%204.14l1.555%203.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286%201.851-.558%202.903-.365%201.942h.213l.243-.242.983-1.306%201.652-2.064.728-.82.85-.904.547-.431h1.032l.759%201.129-.34%201.166-1.063%201.347-.88%201.142-1.263%201.7-.79%201.36.074.11.188-.02%202.853-.606%201.542-.28%201.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061%201.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093%201.068%202.003%201.81%202.508%202.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649%202.343%203.521.122%201.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674%207.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432%201.967-2.18%202.945-1.724%201.845-.413.164-.716-.37.066-.662.401-.589%202.386-3.036%201.439-1.882.929-1.086-.006-.158h-.055L4.138%2018.56l-1.13.146-.485-.456.06-.746.231-.243%201.907-1.312Z%22%2F%3E%3C%2Fsvg%3E');
+}
+
+.md-typeset .admonition.claude,
+.md-typeset details.claude {
+  border-color: var(--mpcs-gold);
+}
+
+.md-typeset .claude > .admonition-title,
+.md-typeset .claude > summary {
+  background-color: rgba(255, 184, 28, 0.12);
+}
+
+.md-typeset .claude > .admonition-title::before,
+.md-typeset .claude > summary::before {
+  background-color: var(--mpcs-gold);
+  -webkit-mask-image: var(--md-admonition-icon--claude);
+          mask-image: var(--md-admonition-icon--claude);
+}
+
+/* ---- Header: navy gradient with a gold rule. Barlow Condensed is the
+   decks' heading face, vendored here with its OFL licence. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.md-header {
+  background: linear-gradient(90deg, var(--mpcs-navy) 0%, var(--mpcs-navy-light) 100%);
+  border-bottom: 3px solid var(--mpcs-gold);
+}
+
+.md-header__title {
+  font-family: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Section headings ------------------------------------------------------
+   Chapters use # for the title and ### for sections; studying-with-claude.md
+   uses ##. Bold, larger, with a gold rule under them, echoing the header. */
+
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid rgba(255, 184, 28, 0.5);  /* gold at half strength */
+}
+
+.md-typeset h2 { font-size: 1.5em;  margin: 2em 0 0.8em; }
+.md-typeset h3 { font-size: 1.3em;  margin: 1.8em 0 0.8em; }
+
+[data-md-color-scheme="default"] .md-typeset h2,
+[data-md-color-scheme="default"] .md-typeset h3 { color: var(--mpcs-navy); }
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-md-color-scheme="default"] .md-typeset h1 { color: var(--mpcs-navy); }
